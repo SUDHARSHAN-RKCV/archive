@@ -1,0 +1,29 @@
+{% extends 'base2.html'%}
+{% block title %} SOC TOOL{% endblock %}
+{% block body %}
+
+    <div class="center" align="center" style="width:auto" >
+      <h1>IP {{urole}} History</h1>
+      <form method="get">
+        <div class="txt_field">       
+          <h3 > IP address :-  {{ ip }} </h3 >
+            <br></br>
+          <h3 id="bdc"> Number of hits by IP Address on UTOPUS Applications :- {{hit_count}}</h3 >
+            <br></br>
+          
+          <h3 id="counter">SF Case Number's :- {{ sf2 }}</h3>
+          
+          <!-- <script>  
+          let sf=sf;
+          let greet;
+          if (sf<10) {
+            greet=  {{ sf }}  
+          else {
+            greet= <h3 style="color:Tomato;"> {{ sf }}</h3> ;}
+
+          document.getElementById("counter").innerHTML = greet;
+          </script>       -->
+        </div>        
+      </form>
+    </div>
+    {% endblock %}

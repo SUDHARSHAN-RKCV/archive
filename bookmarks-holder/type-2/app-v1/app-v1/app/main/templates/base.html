@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/">
+    <link rel="icon" type="image/x-icon" href="assets/img/fav-icons/scipher-fav.ico">
+    <title>Scipher Gaurdz</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sidebar -->
+      <div class="sidebar collapsed" id="sidebar">
+        <button id="toggleBtn">☰</button>
+        <nav class="nav-links">
+          <a href="/" class="{% if active_page == 'home' %}active{% endif %}">
+            <i class="fas fa-home"></i><span class="link-text">Home</span>
+          </a>
+
+          <a
+            href="/reports"
+            class="{% if active_page == 'reports' %}active{% endif %}"
+          >
+            <i class="fas fa-chart-line"></i
+            ><span class="link-text">Reports</span>
+          </a>
+          {% if current_user.is_authenticated and current_user.role == 'Sre' or
+          'admin' %}
+          <a
+            href="/projects"
+            class="{% if active_page == 'projects' %}active{% endif %}"
+          >
+            <i class="fas fa-project-diagram"></i
+            ><span class="link-text">Projects</span>
+          </a>
+          <a
+            href="/tools"
+            class="{% if active_page == 'tools' %}active{% endif %}"
+          >
+            <i class="fas fa-tools"></i><span class="link-text">Tools</span>
+          </a>
+          {% endif %} {% if current_user.is_authenticated and current_user.role
+          == 'admin' %}
+          <a
+            href="/admin"
+            class="{% if active_page == 'admin' %}active{% endif %}"
+          >
+            <i class="fas fa-cogs"></i><span class="link-text">Admin</span>
+          </a>
+          <a
+            href="/user/UM"
+            class="{% if active_page == 'UM' %}active{% endif %}"
+          >
+            <i class="fas fa-user-md"></i><span class="link-text">UM</span>
+          </a>
+          {% endif %} {% if not current_user.is_authenticated %}
+          <a
+            href="/login"
+            class="{% if active_page == 'login' %}active{% endif %}"
+          >
+            <i class="fas fa-user"></i><span class="link-text">login</span>
+          </a>
+          {% endif %}{% if current_user.is_authenticated %}
+          <a
+            href="/logout"
+            class="{% if active_page == 'login' %}active{% endif %}"
+          >
+            <i class="fas fa-user"></i><span class="link-text">logout</span>
+          </a>
+          {% endif %}
+        </nav>
+        {% if current_user.is_authenticated %}
+        <!-- User Info Footer -->
+        <div class="user-footer">
+          <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <div class="user-meta">
+              <span class="username">{{ current_user.email }}</span>
+              <span class="usertype">{{ current_user.role }}</span>
+            </div>
+          </div>
+          <a href="/user/settings" class="settings-link">
+            <i class="fas fa-sliders-h"></i>
+            <span class="link-text">Settings</span>
+          </a>
+        </div>
+        {% endif %}
+      </div>
+      <!-- Main Content -->
+      <div class="main">{% block content %} {% endblock %}</div>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

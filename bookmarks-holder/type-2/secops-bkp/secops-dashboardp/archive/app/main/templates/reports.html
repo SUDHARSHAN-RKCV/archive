@@ -1,0 +1,76 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mt-4">
+  <h2>📂 Reports</h2>
+  <p>Current path: {{ current_path }}</p>
+
+  <ul class="list-group">
+    {% if parent_path %}
+    <li class="list-group-item">
+      <a href="{{ url_for('main.reports', path=parent_path) }}">⬅️ Go Back</a>
+    </li>
+    {% endif %} {% for item in items %} {% if item.is_dir %}
+    <li class="list-group-item">
+      <a href="{{ url_for('main.reports', path=item.rel_path) }}"
+        >📁 {{ item.name }}</a
+      >
+    </li>
+    {% else %}
+    <li class="list-group-item">
+      <button
+        type="button"
+        class="btn btn-link p-0"
+        onclick="openFile('{{ item.rel_path }}')"
+      >
+        📄 {{ item.name }}
+      </button>
+    </li>
+    {% endif %} {% endfor %}
+  </ul>
+</div>
+
+<!-- PDF Modal -->
+<div
+  class="modal fade"
+  id="pdfModal"
+  tabindex="-1"
+  aria-labelledby="pdfModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-xl" style="max-width: 90%">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="pdfModalLabel">PDF Viewer</h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe
+          id="pdfFrame"
+          src=""
+          width="100%"
+          height="700px"
+          style="border: 0"
+          title="PDF document viewer"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openFile(path) {
+    if (path.toLowerCase().endsWith(".pdf")) {
+      const pdfUrl = "{{ url_for('main.view_file', path='') }}" + path;
+      document.getElementById("pdfFrame").src = pdfUrl;
+      const modal = new bootstrap.Modal(document.getElementById("pdfModal"));
+      modal.show();
+    } else {
+      alert("File type not supported currently");
+    }
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends "base.html" %} {% block content %}
+<body data-role="{{ current_user.role }}">
+  <div class="container mt-5">
+    <h2 class="mb-4">User Management</h2>
+
+    <!-- Create User Button (Admin Only) -->
+    <div class="mb-3 text-end admin-only">
+      <button
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#createUserModal"
+      >
+        + Create User
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <input
+          type="text"
+          id="filterInput"
+          class="form-control"
+          placeholder="Search by name, email, or role"
+        />
+      </div>
+      <div class="col-md-6">
+        <select id="roleFilter" class="form-select">
+          <option value="">Filter by Role</option>
+          <option value="SRE">SRE</option>
+          <option value="Manager">Manager</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- User Table -->
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Created At</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="userBody">
+        {% for user in users %}
+        <tr
+          data-name="{{ user.name }}"
+          data-email="{{ user.email }}"
+          data-role="{{ user.role }}"
+          data-id="{{ user.id }}"
+        >
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role }}</td>
+          <td>{{ user.created_at.strftime('%Y-%m-%d') }}</td>
+          <td class="text-{{ 'success' if user.is_active else 'danger' }}">
+            {{ 'Active' if user.is_active else 'Disabled' }}
+          </td>
+          <td>
+            <div class="admin-only d-flex flex-wrap gap-1">
+              <button
+                class="btn btn-sm btn-warning"
+                onclick="editUser({{ user.id }})"
+              >
+                Edit
+              </button>
+              <button
+                class="btn btn-sm btn-danger"
+                onclick="deleteUser({{ user.id }})"
+              >
+                Delete
+              </button>
+              <button
+                class="btn btn-sm btn-info"
+                onclick="resetPassword({{ user.id }})"
+              >
+                Reset Password
+              </button>
+              <button
+                class="btn btn-sm btn-secondary"
+                onclick="toggleActive({{ user.id }})"
+              >
+                {{ 'Disable' if user.is_active else 'Enable' }}
+              </button>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Create User Modal (Admin Only) -->
+  <div
+    class="modal fade admin-only"
+    id="createUserModal"
+    tabindex="-1"
+    aria-labelledby="createUserModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <form id="createUserForm" method="POST" action="/users/create">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="createUserModalLabel">
+              Create New User
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="createName" class="form-label">Name</label>
+              <input
+                type="text"
+                class="form-control"
+                name="name"
+                id="createName"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="createEmail" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                name="email"
+                id="createEmail"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="createPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                name="password"
+                id="createPassword"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="createRole" class="form-label">Role</label>
+              <select class="form-select" name="role" id="createRole" required>
+                <option value="SRE">SRE</option>
+                <option value="Manager">Manager</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Create</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Filtering & Role-Based UI -->
+  <script>
+    const filterInput = document.getElementById("filterInput");
+    const roleFilter = document.getElementById("roleFilter");
+
+    function applyFilters() {
+      const search = filterInput.value.toLowerCase();
+      const selectedRole = roleFilter.value.toLowerCase();
+
+      document.querySelectorAll("#userBody tr").forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const email = row.dataset.email.toLowerCase();
+        const role = row.dataset.role.toLowerCase();
+
+        const matchesSearch =
+          name.includes(search) ||
+          email.includes(search) ||
+          role.includes(search);
+        const matchesRole = !selectedRole || role === selectedRole;
+
+        row.style.display = matchesSearch && matchesRole ? "" : "none";
+      });
+    }
+
+    filterInput.addEventListener("input", applyFilters);
+    roleFilter.addEventListener("change", applyFilters);
+
+    // Hide admin-only UI for non-admins
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = document.body.dataset.role;
+      if (role !== "ADMIN") {
+        document
+          .querySelectorAll(".admin-only")
+          .forEach((el) => (el.style.display = "none"));
+      }
+    });
+  </script>
+</body>
+{% endblock %}

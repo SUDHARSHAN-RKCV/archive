@@ -1,0 +1,150 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mt-5">
+  <!-- Internal styles for collapsible, animated cards with skeleton loaders -->
+  <style>
+    body {
+      background-color: #f5f7fa;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .dashboard-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+    }
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-header {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-bottom: none;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 1rem 1.25rem;
+    }
+
+    .skeleton {
+      background: linear-gradient(
+        -90deg,
+        #e2e2e2 0%,
+        #f5f5f5 50%,
+        #e2e2e2 100%
+      );
+      background-size: 400% 400%;
+      animation: pulse 1.2s ease-in-out infinite;
+      border-radius: 8px;
+      height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .skeleton.large {
+      height: 200px;
+    }
+
+    @keyframes pulse {
+      0% {
+        background-position: 100% 0;
+      }
+      100% {
+        background-position: -100% 0;
+      }
+    }
+  </style>
+
+  <h1 class="dashboard-title mb-4">Scipher-ops Dashboard</h1>
+
+  <!-- Card Template -->
+  {% macro collapsible_card(card_id, title, header_class, content_html) %}
+  <div class="card">
+    <div
+      class="card-header {{ header_class }}"
+      data-bs-toggle="collapse"
+      data-bs-target="#{{ card_id }}"
+      aria-expanded="false"
+      aria-controls="{{ card_id }}"
+    >
+      {{ title }}
+    </div>
+    <div id="{{ card_id }}" class="collapse">
+      <div class="card-body">{{ content_html | safe }}</div>
+    </div>
+  </div>
+  {% endmacro %} {{ collapsible_card("performance", "Performance Stats",
+  "bg-primary text-white", '
+  <p>
+    Visualize team or individual performance using data from uploaded Excel
+    files.
+  </p>
+  <div id="performance-graph">
+    <div class="skeleton large" id="skeleton-performance"></div>
+    <img src="' ~ url_for("static",
+    filename="images/performance_placeholder.png") ~ '" class="img-fluid d-none"
+    id="performance-img" alt="Performance Graph">
+  </div>
+  ') }} {{ collapsible_card("activity", "Current Activity", "bg-success
+  text-white", '
+  <ul>
+    <li>Active Project: Redesign API Gateway</li>
+    <li>Members involved: Alice, Bob</li>
+    <li>Deadline: May 15, 2025</li>
+  </ul>
+  ') }} {{ collapsible_card("roadmap", "Planned Roadmaps", "bg-warning
+  text-dark", '
+  <ol>
+    <li>Q2 2025: Kubernetes migration</li>
+    <li>Q3 2025: Implement CI/CD for ML pipeline</li>
+    <li>Q4 2025: Expand monitoring with Prometheus</li>
+  </ol>
+  ') }} {{ collapsible_card("projects", "Projects in Progress", "bg-info
+  text-white", '
+  <table class="table table-bordered mb-0">
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Team Lead</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>ML Inference Optimization</td>
+        <td>Carol</td>
+        <td>In Development</td>
+      </tr>
+      <tr>
+        <td>Database Refactor</td>
+        <td>Dave</td>
+        <td>Code Review</td>
+      </tr>
+    </tbody>
+  </table>
+  ') }}
+</div>
+
+<!-- JS for simulating loading delay -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(() => {
+      document.getElementById("skeleton-performance").classList.add("d-none");
+      document.getElementById("performance-img").classList.remove("d-none");
+    }, 2000); // 2 second skeleton load
+  });
+</script>
+{% endblock %}

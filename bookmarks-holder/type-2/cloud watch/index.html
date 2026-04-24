@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS WAF Logs</title>
+</head>
+<body>
+    <h1>AWS WAF Logs</h1>
+
+    {% if log_data %}
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>ACL Name</th>
+                    <th>Timestamp</th>
+                    <th>Action</th>
+                    <th>Source IP</th>
+                    <th>Client IP</th>
+                    <th>Resource</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in log_data %}
+                    <tr>
+                        <td>{{ log.acl_name }}</td>
+                        <td>{{ log.timestamp }}</td>
+                        <td>{{ log.action }}</td>
+                        <td>{{ log.source_ip }}</td>
+                        <td>{{ log.client_ip }}</td>
+                        <td>{{ log.resource }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No WAF logs found.</p>
+    {% endif %}
+</body>
+</html>

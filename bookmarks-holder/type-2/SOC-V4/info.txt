@@ -1,0 +1,48 @@
+dbtype = postgresql
+user = postgres
+pwd = abc123
+host = localhost
+port = 5432
+db = ipvalidtor
+table = srcip, userd, tracker
+
+bugs/issues
+
+
+pending
+authentication and round robin 
+try catch for user duplicate entries
+
+app deployment with ci/cd on aws 
+
+
+                  Acess  control matrix
+pages   (entry)         - login                 - all
+        (validator)     - validator -> query    - admin , sre
+        (tracker)       - iptrack -> result     - all
+        (admin)         - admin register(users) - admin 
+        (wazhu)         - wazhu                 - all
+        (round robin)   - tracker               - admin , sre
+
+pip3 install flask_login pandas json5 bcrypt numpy flask flask_sqlalchemy requests psycopg2 passlib netaddr
+ssh -i "Soc_tool.pem" centos@ec2-54-154-196-136.eu-west-1.compute.amazonaws.com
+set FLASK_APP=main.py && export FLASK_APP=main.py && flask run
+hiustory
+
+yum install -y python3
+python3 -m venv python3-virtualenv
+
+source soc/bin/activate
+
+read - wazhu, iptrack ->
+delete  write edit -all exp admin- pg  -> sre
+
+Known private ip address ranges
+
+    10.0.0.0 - 10.255.255.255 
+    172.16.0.0 - 172.31.255.255 
+    192.168.0.0 - 192.168.255.255 
+
+
+The src ip '{ip}' , you've entered is an internal / private ip address no global rocords can be traced 
+please re-check the ip-address or contact your admin for internal malicious activity

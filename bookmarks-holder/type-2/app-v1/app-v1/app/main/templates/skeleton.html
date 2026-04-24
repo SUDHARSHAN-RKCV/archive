@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block content %}
+<div class="container mt-5">
+  <!-- Internal Styles -->
+  <style>
+    body {
+      background-color: #947dca;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+  </style>
+
+  <!-- data loading skelton -->
+  <script>
+    const grid = document.querySelector(".grid");
+    fetch("https://jsonplsceholder.typicode.com/posts")
+      .then((response) => response.json())
+      .then((data) => {
+        grid.innerHTML = data
+          .map(
+            (item) => `
+          <div class="card">
+            <div class="card-header">${item.title}</div>
+            <div class="card-body">${item.body}</div>
+          </div>
+        `
+          )
+          .join("");
+      })
+      .catch((error) => console.error("Error fetching data:", error));
+  </script>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+xl_file="app/static/data/team_links.xlsx"
+
+# app credentials and configurations
+APP_NAME=blox   
+APP_VERSION=1.0
+
+MAINTENANCE_MODE=false
+MAINTENANCE_WINDOW=2026-02-13T00:00:00+05:30/2026-02-15T21:56:00+05:30
+
+SUPPORT_EMAIL=app@support.com
+session_secret_key=your-secret-key
+
+# db credentials and configurations
+#postgres
+schema_name=vertex
+#loacal test #azure db
+POSTGRES_URI=postgresql://postgres:passq123@localhost/postgres 
+#loacal test db- test
+#POSTGRES_URI=postgresql://postgres:passq123@localhost/postgres 
+#local db -fallback
+POSTGRES_local_URI=postgresql://postgres:passq123@localhost/postgres 

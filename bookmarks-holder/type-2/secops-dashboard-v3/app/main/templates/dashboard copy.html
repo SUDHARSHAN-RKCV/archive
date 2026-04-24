@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block title %}Dashboard - Scipher Gx {% endblock %}
+{% block content %}
+<div class="container-fluid mt-5">
+  <div class="row g-4">
+    <!-- Full width column -->
+    <div class="col-12 d-flex">
+      <div class="card flex-fill">
+        <div
+          class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <span>WAF Dashboard</span>
+        </div>
+        <div class="card-body p-0">
+          <iframe
+            src="https://p.datadoghq.eu/sb/402b5da2-15d8-11f0-8706-aa9dc95432a3-a192aa6ac7b77091311fd34267071d9f"
+            title="WAF Dashboard"
+            style="
+              width: 100%;
+              height: 20vh;
+              border: none;
+              border-radius: 0 0 16px 16px;
+            "
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

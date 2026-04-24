@@ -1,0 +1,17 @@
+{% extends 'base2.html'%}
+{% block title %} SOC TOOL{% endblock %}
+{% block body %}
+
+    <div class="center" style="width:auto">
+      <h1>IP  Metadata</h1>
+      <form method="get">
+        <div class="txt_field">       
+          <h2>   AbuseIP-DB </h2>
+          <br></br>
+          <h3 > The IP address {{ ip_add }} entered is a {{ type }} IP address </h3 >
+            <br></br>
+          <h3 >Please recheck with IP entered </h3 >
+          <br></br>
+      </form></br>
+    </div>
+    {% endblock %}

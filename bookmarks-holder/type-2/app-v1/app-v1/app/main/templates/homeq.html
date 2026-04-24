@@ -1,0 +1,198 @@
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block content
+%}
+<div class="container mt-5">
+  <!-- Internal Styles -->
+  <style>
+    body {
+      background-color: #947dca;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .dashboard-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #333;
+      text-align: center;
+    }
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.39);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      margin-bottom: 5px;
+      
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(128, 5, 210, 0.37);
+    }
+
+    .card-header {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-bottom: none;
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 1rem 1.25rem;
+    }
+
+    .chart-container {
+      position: relative;
+      height: 300px;
+      width: 100%;
+    }
+
+    .table th,
+    .table td {
+      font-size: 0.9rem;
+      vertical-align: middle;
+      border:1px solid black;
+    }
+  </style>
+  <div class="card">
+    <div
+      class="card-header bg-success text-white"
+      data-bs-toggle="collapse"
+      data-bs-target="#activity"
+      aria-expanded="false"
+      aria-controls="activity"
+    >
+  <h1 class="dashboard-title mb-4">Scipher-ops Dashboard</h1>
+  <body class="p-4">
+    <div class="container">
+      
+      <div class="row mb-2">
+        <div class>
+          <div class="card">
+            <div class="card-header justify-content-between">
+              Top 10 Countries (Last 24h)
+              <!-- <button
+                class="btn btn-sm btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#downloadModal"
+              >
+                Download
+              </button> -->
+            </div>
+            <div class="card-body">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <card>
+      <table>
+    <tr>
+      <th>Domain</th>
+      <th>Score</th>
+      <th>Grade Icon</th>
+    </tr>
+    <tr>
+      <td>{{ domain | capitalize}}</td>
+      <td>{{ score }}</td>
+      <td><img src="{{ grade_url }}" alt="Grade" height="40"></td>
+    </tr>
+  </table>
+    </card>
+  <div class="center">
+    <a href="{{ url_for('main.full_report') }}" class="button">View Full Report</a>
+  </div>
+    </card>
+    <!-- Card 2: Current Activity -->
+  <div class="card">
+    <div
+      class="card-header bg-success text-white"
+      data-bs-toggle="collapse"
+      data-bs-target="#activity"
+      aria-expanded="false"
+      aria-controls="activity"
+    >
+      <strong>activity compleated</strong> 
+    </div>
+    <div id="activity" class="collapse">
+      <div class="card-body">
+        <ul>
+          {% for item in activity_list %}
+          <li>
+            <strong>{{ item['Task'] }}</strong> 
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Planned Roadmap -->
+  <div class="card">
+    <div
+      class="card-header bg-info text-white"
+      data-bs-toggle="collapse"
+      data-bs-target="#Roadmap"
+      aria-expanded="false"
+      aria-controls="Roadmap"
+    >
+      Planned Roadmap
+    </div>
+    <div id="Roadmap" class="collapse">
+      <div class="card-body">
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Timeline --</th>
+              <th>Milestone</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for ites in roadmap_items %}
+            <tr>
+              <td>{{ ites['Timeline'] }} --</td>
+              <td>{{ ites['Milestone'] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Projects in Progress -->
+  <div class="card">
+    <div
+      class="card-header bg-info text-white"
+      data-bs-toggle="collapse"
+      data-bs-target="#projects"
+      aria-expanded="false"
+      aria-controls="projects"
+    >
+      Projects activity
+    </div>
+    <div id="projects" class="collapse">
+      <div class="card-body">
+        <table class="table table-bordered mb-0">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for project in project_records %}
+            <tr>
+              <th>{{ project['Project'] }}</th>
+              
+              <th>{{ project['Status'] }}</th>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

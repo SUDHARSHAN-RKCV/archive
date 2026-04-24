@@ -1,0 +1,33 @@
+trigger:
+- none
+ 
+pool:
+  name: scipher-roc-ops   # your agent pool
+ 
+steps:
+- checkout: self
+ 
+- script: |
+    echo "Machine IP addresses:"
+    ip addr
+ 
+    echo "Primary IP:"
+    hostname -I
+
+    echo "Starting deployment"
+ 
+    echo "Copying code"
+    rsync -av --delete $(Build.SourcesDirectory)/1_2/ /opt/flaskapp/vertex/1_2/
+ 
+    echo "Activating virtual environment"
+    source /opt/flaskapp/venv/bin/activate
+ 
+    echo "Installing dependencies"
+    pip install -r /opt/flaskapp/vertex/1_2/app/requirements.txt
+ 
+    echo "Restarting service"
+    sudo systemctl restart vertex
+ 
+    sudo systemctl status vertex --no-pager
+ 
+  displayName: Deploy Flask App

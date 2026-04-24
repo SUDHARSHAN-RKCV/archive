@@ -1,0 +1,266 @@
+{% extends "base.html" %} {% import "macros/table_macros.html" as tbl %} {%
+block title %}Home{% endblock %} {% block content%}
+<div class="container mt-5" style="max-width: 1400px; margin: auto">
+  <div class="row g-4 justify-content-center">
+    <!-- Projects Underway -->
+    <div class="col-sm-12 col-md-11 col-xl-6">
+      <div class="card">
+        <div
+          class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <span>Projects Underway</span>
+          <small class="text-white-50" style="font-size: 0.8rem">
+            Last Updated: {{ project_last_modified }}
+          </small>
+        </div>
+        <div class="card-body">
+          {% set project_col_widths = { 'Project': '100px', 'Status': '250px',
+          'Target End Date': '90px', } %} {% set project_col_alignments = {
+          'Project': 'left', 'Status': 'left', 'Target End Date': 'center', } %}
+          {{ tbl.render_dynamic_table(project_records, "projects-table",
+          project_col_widths, project_col_alignments) }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Accomplished Activities -->
+    <div class="col-sm-12 col-md-6 col-xl-6">
+      <div class="card">
+        <div
+          class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <span>Accomplished Activities</span>
+          <small class="text-white-50" style="font-size: 0.8rem">
+            Last Updated: {{ activity_last_modified }}
+          </small>
+        </div>
+        <div id="activity" class="collapse show">
+          <div class="card-body">
+            {% if activity_records %}
+            <ul class="task-list">
+              {% for item in activity_records %}
+              <li>{{ item['Task'] }}</li>
+              {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted">No accomplished tasks yet.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AWS EC2 OS Patch -->
+<div class="col-sm-12 col-md-11 col-xl-6">
+  <div class="card">
+    <div
+      class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+    >
+      <!-- Left side: Title + Dropdown -->
+      <div class="d-flex align-items-center gap-3">
+        <span class="fw-semibold">AWS EC2 OS Patch</span>
+
+        {% if os_patch_sheets %}
+        <select
+          class="form-select form-select-sm"
+          id="osPatchSheetSelector"
+          style="width: auto; min-width: 90px;"
+        >
+          {% for sheet in os_patch_sheets.keys() %}
+            <option value="sheet-{{ loop.index }}">{{ sheet }}</option>
+          {% endfor %}
+        </select>
+        {% endif %}
+      </div>
+
+      <!-- Right side: Last updated -->
+      <small class="text-white-50" style="font-size: 0.8rem">
+        Last Updated: {{ ospatch_last_modified }}
+      </small>
+    </div>
+
+    <div class="card-body">
+
+      {% if os_patch_sheets %}
+        {% for sheet, records in os_patch_sheets.items() %}
+          <div
+            class="sheet-table"
+            id="sheet-{{ loop.index }}"
+            {% if not loop.first %}style="display:none;"{% endif %}
+          >
+            {{ tbl.render_dynamic_table(records, "os-patch-table-" ~ loop.index) }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">No OS patch data available.</p>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+    <!-- Security Scorecard -->
+    <div class="col-sm-12 col-md-6 col-xl-6">
+      <div class="card">
+        <div
+          class="card-header bg-primary text-white d-flex justify-content-between align-items-center"
+        >
+          <span>Security Scorecard</span>
+          <small class="text-white-50" style="font-size: 0.8rem">
+            Last Updated: {{ ssc_last_fetched }}
+          </small>
+        </div>
+
+        <div
+          class="card-body text-center table-responsive"
+          style="max-height: 260px; overflow-y: auto"
+        >
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Score</th>
+                <th>Security Grade</th>
+                {% if current_user.is_authenticated %}
+                <th>Report</th>
+                {% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for domain, data in ssc_all_data.items() %}
+              <tr>
+                <td class="text-start">{{ domain|capitalize }}</td>
+                <td>{{ data.score }}</td>
+                <td>
+                  {% if data.grade_url %}
+                  <img
+                    src="{{ data.grade_url }}"
+                    alt="{{ data.grade }} Grade"
+                    height="30"
+                  />
+                  {% elif data.grade %}
+                  <img
+                    src="{{ url_for('static', filename='logos/grades/' + data.grade|lower + '.png') }}"
+                    alt="{{ data.grade }} Grade"
+                    height="30"
+                  />
+                  {% else %}
+                  <span>N/A</span>
+                  {% endif %}
+                </td>
+
+                {% if current_user.is_authenticated %}
+                <td>
+                  <a
+                    href="{{ url_for('main.full_report', domain=domain) }}"
+                    class="btn btn-sm btn-custom"
+                  >
+                    Full Report
+                  </a>
+                </td>
+                {% endif %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- vapt -->
+    <div class="col-12">
+      <div class="card vapt-card">
+        <div
+          class="card-header bg-primary text-white d-flex align-items-center justify-content-between gap-3"
+        >
+          <div class="d-flex align-items-center gap-3 flex-nowrap">
+            <span class="vapt-title">Scipher Application VAPT Status</span>
+
+            {% if vapt_images %}
+				<select
+				  class="form-select form-select-sm vapt-year-select"
+				  onchange="changeVapt(this.value)"
+				>
+				  {% for img in vapt_images %}
+					  <option
+						value="{{ img }}"
+						{% if img == selected_vapt %}selected{% endif %}
+					  >
+						{{ img | replace('vapt-', '') | replace('.png', '') }}
+					  </option>
+				  {% endfor %}
+				</select>
+			{% endif %}
+
+          </div>
+
+          <small class="text-white-50" style="font-size: 0.8rem">
+            Last Updated: {{ vapt_last_modified }}
+          </small>
+        </div>
+        <div class="card-body text-center vapt-body">
+          {% if selected_vapt %}
+          <div class="vapt-dynamic-wrapper">
+            <img
+              id="vaptImage"
+              src="{{ url_for('main.data_files', filename='vapt-img/' + selected_vapt) }}"
+              alt="VAPT Status"
+            />
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- js scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      function changeSheet(select) {
+        const sheet = select.value;
+        window.location.href = `/?sheet=${encodeURIComponent(sheet)}`;
+      }
+      function changeVapt(filename) {
+        const img = document.getElementById("vaptImage");
+        if (img) {
+          img.src = `/data/vapt-img/${filename}`;
+        }
+      }
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const selector = document.getElementById("sheetSelector");
+        if (!selector) return;
+      
+        selector.addEventListener("change", function () {
+          document.querySelectorAll(".sheet-table").forEach(div => {
+            div.style.display = "none";
+          });
+      
+          const selected = document.getElementById(this.value);
+          if (selected) {
+            selected.style.display = "block";
+          }
+        });
+      });
+      </script>
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          const selector = document.getElementById("osPatchSheetSelector");
+          if (!selector) return;
+        
+          selector.addEventListener("change", function () {
+            document.querySelectorAll(".sheet-table").forEach(div => {
+              div.style.display = "none";
+            });
+        
+            const selected = document.getElementById(this.value);
+            if (selected) {
+              selected.style.display = "block";
+            }
+          });
+        });
+        </script>
+      
+      
+  </div>
+</div>
+{% endblock %}

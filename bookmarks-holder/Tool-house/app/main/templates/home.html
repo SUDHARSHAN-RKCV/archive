@@ -1,0 +1,38 @@
+{% extends "base.html" %} {% block title %}Home{% endblock %} {% block content
+%}
+<div class="main-grid">
+  {% set columns = 5 %} {% set count = home_buttons|length %} {% set remainder =
+  count % columns %} {% if remainder != 0 %} {% set empty_slots = (columns -
+  remainder) // 2 %} {% for _ in range(empty_slots) %}
+  <div class="grid-spacer"></div>
+  {% endfor %} {% endif %} {% for btn in home_buttons %} {% if btn.disabled %}
+  <div class="grid-button text-center disabled" title="Disabled">
+    {% if btn.icon_type == 'image' %}
+    <img src="{{ btn.icon }}" class="mb-2" style="height: 50px" />
+    {% else %}
+    <i class="{{ btn.icon }} fa-3x mb-2"></i>
+    {% endif %}
+    <div>{{ btn.label }}</div>
+  </div>
+  {% else %}
+  <a
+    href="{{ btn.url if btn.url else btn.href }}"
+    class="grid-button text-center"
+    {%
+    if
+    btn.url
+    %}target="_blank"
+    {%
+    endif
+    %}
+  >
+    {% if btn.icon_type == 'image' %}
+    <img src="{{ btn.icon }}" class="mb-2" style="height: 50px" />
+    {% else %}
+    <i class="{{ btn.icon }} fa-3x mb-2"></i>
+    {% endif %}
+    <div>{{ btn.label }}</div>
+  </a>
+  {% endif %} {% endfor %}
+</div>
+{% endblock %}

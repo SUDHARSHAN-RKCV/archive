@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security Summary</title>
+  
+</head>
+<body>
+  <h1 style="text-align:center;">SecurityScorecard Summary</h1>
+
+  <table>
+    <tr>
+      <th>Domain</th>
+      <th>Score</th>
+      <th>Grade Icon</th>
+    </tr>
+    <tr>
+      <td>{{ domain | capitalize}}</td>
+      <td>{{ score }}</td>
+      <td><img src="{{ grade_url }}" alt="Grade" height="40"></td>
+    </tr>
+  </table>
+
+  <div class="center">
+    <a href="{{ url_for('full_report') }}" class="button">View Full Report</a>
+  </div>
+</body>
+<style>
+    table {
+      width: 50%;
+      margin: 50px auto;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background-color: #f4f4f4;
+    }
+    .button {
+      background-color: #007BFF;
+      color: white;
+      padding: 8px 16px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .center {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</html>

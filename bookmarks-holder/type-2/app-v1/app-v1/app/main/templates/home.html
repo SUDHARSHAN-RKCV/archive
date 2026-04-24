@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <style>
+    body {
+      background-color: #947dca;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.39);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      margin-top: 2rem;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(128, 5, 210, 0.37);
+    }
+    .card-header {
+      font-weight: 600;
+      font-size: 1.25rem;
+      padding: 1rem;
+    }
+    .card-body {
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* Enhanced Button Style */
+    .btn-custom {
+      display: inline-block;
+      background-color: #0066cc;
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #004999;
+      transform: scale(1.05);
+      color: #fff;
+      text-decoration: none;
+    }
+  </style>
+
+  <!-- Empty Card -->
+  <!-- <div class="card">
+    <div class="card-header bg-primary text-white">
+      New Data Card
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      <button class="btn btn-outline-light">Add Data</button>
+    </div>
+  </div> -->
+  <!--card 1- security scorecard-->
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      Security Scorecard
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      <a href="{{ url_for('main.full_report') }}" class="btn-custom">
+        View Full Report
+      </a>
+    </div>
+  </div>
+   <!--card 2- WAF logs-->
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      WAF Stats
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      
+    </div>
+  </div>
+  
+   <!--card 3- Projects underway:-->
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      Projects Underway:
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      
+    </div>
+  </div>
+  
+   <!--card 4- Accomplished activities:-->
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      Accomplished Activities:
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      
+    </div>
+  </div>
+  <!--card 5- Projects underway:-->
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      reserved
+    </div>
+    <div class="card-body">
+      <p>This space is reserved for future content.</p>
+      
+    </div>
+  </div>
+  
+  <script></script>
+</div>
+{% endblock %}

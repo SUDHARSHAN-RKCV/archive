@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>SecurityScorecard Lookup</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      .result {
+        margin-top: 20px;
+      }
+      .error {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <card>
+      <h1>SecurityScorecard Lookup for {{ domain }}</h1>
+
+      <div id="content">
+        <p>Loading data...</p>
+      </div>
+
+      <script>
+        async function fetchData() {
+          const res = await fetch("/api/data");
+          const result = await res.json();
+          const content = document.getElementById("content");
+
+          if (result.error) {
+            content.innerHTML = `<p class="error">Error: ${result.error}</p>`;
+          } else if (result.data) {
+            const data = result.data;
+            content.innerHTML = `
+                    <div class="result">
+                        <h2>Company Info</h2>
+                        <p><strong>Name:</strong> ${data.name}</p>
+                        <p><strong>Grade:</strong> ${data.grade}</p>
+                        <p><strong>Score:</strong> ${data.score}</p>
+                        <p><strong>Factors:</strong> ${data.factors}</p>
+                        <p><strong>Issues:</strong> ${data.issues}</p>
+                        <p><em>Last updated: ${new Date().toLocaleString()}</em></p>
+                    </div>
+                `;
+          } else {
+            content.innerHTML = `<p>No data available.</p>`;
+          }
+        }
+
+        // Initial load
+        fetchData();
+        // Poll every 60 seconds
+        setInterval(fetchData, 60000);
+      </script>
+    </card>
+  </body>
+</html>

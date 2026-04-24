@@ -1,0 +1,5 @@
+Flask
+APScheduler
+psycopg2-binary
+pandas
+requests

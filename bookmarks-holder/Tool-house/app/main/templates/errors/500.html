@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>500 – Server Error</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #fafafa;
+        text-align: center;
+        padding: 5%;
+      }
+      h1 {
+        font-size: 5em;
+        margin: 0;
+        color: #d9534f;
+      }
+      p {
+        font-size: 1.2em;
+      }
+      a {
+        color: #0275d8;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>500</h1>
+    <p>Something went wrong on our end. We’re working on it!</p>
+    <p><a href="{{ url_for('main.home') }}">Go back home</a></p>
+  </body>
+</html>

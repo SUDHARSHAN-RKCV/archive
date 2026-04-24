@@ -1,0 +1,45 @@
+{% extends 'base2.html'%} 
+{% block title %} SOC new {% endblock %} 
+
+{% block body %}
+    <!-- </div> -->
+    <div class="center" align="center">
+      <h1>Add New User </h1>
+      <form method="post" id="reg">
+       
+        <div class="txt_field">
+          <input type="email" name="email" required />
+           <span></span> 
+          <label>User Email</label>
+        </div>
+        <div class="txt_field">
+          <input type="text" name="username" required />
+           <span></span> 
+          <label>User name</label>
+        </div>
+        <div class="text_feild" style="width: 100%;" >
+          <select  name="utype" id="utype" required
+          oninvalid="this.setCustomValidity('select attack type')"
+          oninput="this.setCustomValidity('')">
+            <option value="">Select User Type </option>
+            <option value='Admin'>admin</option>
+            <option value='Lead'>lead</option>
+            <option value='SRE'>SRE</option>    
+            <span></span>
+            <label>User Role</label></br></br>        
+          </select>
+        <div class="txt_field">
+          <input type="password" name="password"  required />
+          <span></span>
+          <label>Password</label>
+        </div>
+    
+        <input type="submit" value="Register" /></br></br>
+        
+      </form></br>
+
+      {% if error %}
+            <h3 class="error" style="color: tomato;"> {{ error }} </h3>
+          {% endif %}
+    </div>
+    {% endblock %} 

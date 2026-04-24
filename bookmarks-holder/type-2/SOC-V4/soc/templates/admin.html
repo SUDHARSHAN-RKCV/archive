@@ -1,0 +1,41 @@
+{% extends 'base.html'%} 
+{% block title %} SOC Admin {% endblock %} 
+<!--  
+    <script>
+    function myFunction() {
+        var x = document.getElementById("fname");
+   if(x.value.indexOf("aaaa")>=0)document.getElementById("result").innerHTML= "<a href="+x.value+">"+ x.value + "</a>" ;
+        else document.getElementById("result").innerHTML=x.value;
+    }
+    </script>
+
+    <form method="post">
+      Name<br><input type="text" id="fname" onkeyup="myFunction()"> 
+    </form>
+
+    <p id="result"></p>
+
+    </body>
+    </html> -->
+{% block body %}
+<div class="center" align="center">
+    <form id="home">
+    <h1>SOC {{ role }} Panel</h1>
+    
+    <h2>
+      <a href="{{url_for('auth.register')}}" style="color: #111">Add User</a>
+    </h2>
+    <h2>
+      <a href=# style="color: #111">User password</a
+      ><br />
+    </h2>
+    <h2>
+        <a href=# style="color: #111">Remove user</a
+        ><br />
+    </h2>
+    <h2>
+      </h2>
+  </div>
+  
+  </form>
+{% endblock %} 

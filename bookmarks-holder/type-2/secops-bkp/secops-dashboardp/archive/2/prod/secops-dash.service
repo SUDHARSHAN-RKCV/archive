@@ -1,0 +1,13 @@
+[Unit]
+Description=Gunicorn for secops-dashboard prod app
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/secops-dashboard/prod
+Environment="PATH=/opt/secops-dashboard/venv/bin"
+ExecStart=/opt/secops-dashboard/venv/bin/gunicorn --config gunicorn_config.py  run:app
+
+[Install]
+WantedBy=multi-user.target

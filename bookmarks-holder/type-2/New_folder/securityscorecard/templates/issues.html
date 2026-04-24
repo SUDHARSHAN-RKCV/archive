@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Security Factors Summary</title>
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 30px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .issue-table {
+      margin-top: 10px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Security Factors & Issues Summary</h1>
+
+  {% for entry in entries %}
+    <h2>{{ entry.name | replace('_', ' ') | title }}</h2>
+    <table>
+      <tr><th>Score</th><td>{{ entry.score }}</td></tr>
+      <tr><th>Grade</th><td>{{ entry.grade }}</td></tr>
+      <tr><th>Grade Icon</th><td><img src="{{ entry.grade_url }}" alt="Grade" height="30"></td></tr>
+    </table>
+
+    {% if entry.issue_summary %}
+      <h3>Issue Summary</h3>
+      <table class="issue-table">
+        <tr>
+          <th>Type</th>
+          <th>Count</th>
+          <th>Severity</th>
+          <th>Impact</th>
+          <th>Details</th>
+        </tr>
+        {% for issue in entry.issue_summary %}
+          <tr>
+            <td>{{ issue.type }}</td>
+            <td>{{ issue.count }}</td>
+            <td>{{ issue.severity }}</td>
+            <td>{{ issue.total_score_impact }}</td>
+            <td><a href="{{ issue.detail_url }}" target="_blank">View</a></td>
+          </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No issues reported for this category.</p>
+    {% endif %}
+    <hr>
+  {% endfor %}
+</body>
+</html>
